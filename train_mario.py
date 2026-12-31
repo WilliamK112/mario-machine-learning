@@ -862,7 +862,8 @@ def main() -> None:
         run_dir / "train_config.json",
     )
     model.learn(
-        total_timesteps=learn_total_timesteps,
+        # SB3 adds the existing timestep count when reset_num_timesteps=False.
+        total_timesteps=args.timesteps,
         progress_bar=True,
         callback=CallbackList(callbacks),
         tb_log_name="mario_ppo",

@@ -30,7 +30,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--initial-noops-exact",
         type=int,
-        default=0,
+        default=None,
         help="Run this many NOOP actions after reset before evaluating the policy.",
     )
     return parser.parse_args()
@@ -51,7 +51,8 @@ def main() -> None:
     )
     config.n_envs = 1
     config.noop_max = 0
-    config.initial_noops_exact = int(args.initial_noops_exact)
+    if args.initial_noops_exact is not None:
+        config.initial_noops_exact = int(args.initial_noops_exact)
     if config.whole_game:
         config.end_on_flag = False
     env = make_single_env(config, seed=args.seed)
@@ -114,7 +115,7 @@ def main() -> None:
         goal_line_x=goal_x,
     )
     summary["model"] = str(model_path)
-    summary["initial_noops_exact"] = int(args.initial_noops_exact)
+    summary["initial_noops_exact"] = config.initial_noops_exact
     write_json(summary, output_dir / "summary.json")
     print(
         "eval_ok "
